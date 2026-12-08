@@ -201,6 +201,75 @@ dialog.pop[open]{animation:pop-in .18s ease-out}
 .copy.done{border-color:var(--success);color:var(--success)}
 .pop-foot{display:flex;flex-wrap:wrap;gap:var(--s-3);padding:0 var(--s-5) var(--s-5)}
 .pop-foot .btn{flex:1 1 160px}
+/* Q&A */
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.top-actions{display:flex;align-items:center;gap:var(--s-5)}
+.top-nav{font-weight:500;text-decoration:none;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;color:var(--ink)}
+.top-nav:hover{color:var(--primary);text-decoration:underline}
+@media (max-width:440px){.top-nav{display:none}}
+.qa-tools{background:var(--paper);padding:var(--s-4) 0 var(--s-3);margin-bottom:var(--s-5);border-bottom:1px solid var(--line);display:grid;gap:var(--s-3)}
+.qa-search{position:relative;max-width:560px}
+.qa-search svg{position:absolute;left:14px;top:50%;width:20px;height:20px;transform:translateY(-50%);color:var(--ink-3);pointer-events:none}
+.qa-search input{width:100%;min-height:48px;padding:0 var(--s-4) 0 44px;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-1)}
+.qa-search input:hover{border-color:var(--ink-3)}
+.qa-search input:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-color:var(--ink)}
+.chips{display:flex;gap:var(--s-2);overflow-x:auto;padding-bottom:2px;scrollbar-width:thin}
+@media (min-width:900px){.chips{flex-wrap:wrap;overflow:visible}}
+.chip{flex:none;min-height:36px;padding:0 var(--s-3);border:1px solid var(--line);border-radius:var(--r-1);background:var(--surface);font:inherit;font-size:var(--fs-small);color:var(--ink-2);cursor:pointer;white-space:nowrap}
+.chip span{font-family:var(--mono);font-size:var(--fs-label);color:var(--ink-3);margin-left:2px}
+.chip:hover{border-color:var(--ink);color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip[aria-pressed="true"] span{color:#C9CCD3}
+.qa-meta{display:flex;justify-content:space-between;align-items:center;gap:var(--s-3);font-size:var(--fs-small);color:var(--ink-2)}
+.qa-meta .linkbtn{min-height:36px}
+.qa-group{margin-bottom:var(--s-7);scroll-margin-top:24px}
+.qa-group h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s-3);font-size:var(--fs-h3);line-height:1.4;margin:0 0 var(--s-3);padding-bottom:var(--s-3);border-bottom:2px solid var(--line-strong)}
+.qa-range{font-family:var(--mono);font-size:var(--fs-label);letter-spacing:.06em;color:var(--primary);font-weight:500}
+.qa{border-bottom:1px solid var(--line);scroll-margin-top:24px}
+@media (min-width:900px) and (min-height:760px){.qa-tools{position:sticky;top:0;z-index:3}.qa,.qa-group{scroll-margin-top:220px}}
+.qa summary{list-style:none;display:grid;grid-template-columns:64px 1fr 20px;gap:var(--s-3);align-items:start;padding:var(--s-4) var(--s-2) var(--s-4) 0;cursor:pointer;border-radius:var(--r-1)}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary:hover .qa-q{color:var(--primary)}
+.qa-n{font-family:var(--mono);font-size:var(--fs-small);color:var(--ink-3);padding-top:2px;white-space:nowrap}
+.qa-q{font-weight:500;line-height:1.6}
+.qa-chev{width:20px;height:20px;margin-top:3px;color:var(--ink-3);transition:transform .2s}
+.qa[open] .qa-chev{transform:rotate(180deg)}
+.qa[open] .qa-n{color:var(--primary)}
+.qa-a{margin:0 0 var(--s-5) 76px;padding:var(--s-4) var(--s-5);background:var(--surface);border-left:3px solid var(--primary);border-radius:0 var(--r-1) var(--r-1) 0}
+.qa-a-label{display:block;font-family:var(--mono);font-size:var(--fs-label);letter-spacing:.08em;color:var(--ink-3);margin-bottom:var(--s-1)}
+.qa-a p{margin:0 0 var(--s-2);color:var(--ink-2);max-width:72ch}
+.qa-a p:last-child{margin-bottom:0}
+.qa-see a{font-weight:500}
+@media (max-width:640px){.qa summary{grid-template-columns:48px 1fr 20px;gap:var(--s-2)}.qa-a{margin-left:0;padding:var(--s-3) var(--s-4)}}
+.qa-empty{padding:var(--s-6) 0;color:var(--ink-2)}
+.qa-empty p{margin:0 0 var(--s-4)}
+mark.hl{background:#FFE58A;color:inherit;border-radius:2px;padding:0 1px}
+.dt-block{margin-top:var(--s-9);padding-top:var(--s-8);border-top:1px solid var(--line)}
+.tips{list-style:none;margin:0 0 var(--s-8);padding:0;display:grid;gap:0;grid-template-columns:1fr;border-top:2px solid var(--line-strong)}
+@media (min-width:640px){.tips{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1000px){.tips{grid-template-columns:repeat(3,1fr)}}
+.tip{padding:var(--s-5) var(--s-5) var(--s-5) 0;border-bottom:1px solid var(--line)}
+@media (min-width:640px){.tip{padding:var(--s-5)}}
+.tip svg{width:28px;height:28px;color:var(--primary);margin-bottom:var(--s-3)}
+.tip h4{margin:0 0 var(--s-1);font-size:var(--fs-body);line-height:1.4}
+.tip p{margin:0;color:var(--ink-2);font-size:var(--fs-small);line-height:1.6}
+.tip .tip-ref{margin-top:var(--s-2);font-family:var(--mono);font-size:var(--fs-label);color:var(--ink-3)}
+.tip .tip-ref a{color:var(--primary);padding:4px 2px}
+.ticket{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-2);padding:var(--s-5);scroll-margin-top:24px}
+.ticket figcaption h3{margin:0 0 var(--s-1);font-size:var(--fs-h3);line-height:1.4}
+.ticket figcaption p{margin:0 0 var(--s-4);color:var(--ink-2);font-size:var(--fs-small)}
+.ticket-hint{display:none;margin:0 0 var(--s-2);font-size:var(--fs-small);color:var(--ink-3)}
+@media (max-width:760px){.ticket-hint{display:block}}
+.ticket-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-1)}
+.ticket-img{position:relative;min-width:720px}
+.ticket-img img{display:block;width:100%;height:auto}
+.mk,.mk-l{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--primary);color:#fff;font-family:var(--mono);font-size:13px;font-weight:500;line-height:1}
+.mk{position:absolute;transform:translate(-50%,-50%);box-shadow:0 0 0 2px #fff,0 2px 6px rgb(0 0 0 / .25)}
+.ticket-legend{list-style:none;margin:var(--s-5) 0 0;padding:0;display:grid;gap:var(--s-2) var(--s-5);grid-template-columns:1fr}
+@media (min-width:640px){.ticket-legend{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1000px){.ticket-legend{grid-template-columns:repeat(3,1fr)}}
+.ticket-legend li{display:flex;gap:var(--s-3);align-items:flex-start;font-size:var(--fs-small);line-height:1.5}
+.ticket-legend .mk-l{flex:none;width:22px;height:22px;font-size:12px}
 </style>
 </head>
 <body>
@@ -212,7 +281,10 @@ dialog.pop[open]{animation:pop-in .18s ease-out}
       <img class="brand-logo" src="logo.png" width="665" height="102" alt="Honda — The Power of Dreams. How we move you.">
       <span class="brand-text">NAPS Supplier Guide<small>APC Logistics · Asian Honda Motor</small></span>
     </a>
-    <button class="top-link" type="button" id="open-contact" aria-haspopup="dialog">ติดต่อสอบถาม</button>
+    <div class="top-actions">
+      <a class="top-nav" href="#faq">Q&amp;A</a>
+      <button class="top-link" type="button" id="open-contact" aria-haspopup="dialog">ติดต่อสอบถาม</button>
+    </div>
   </div>
 </header>
 
@@ -229,6 +301,7 @@ dialog.pop[open]{animation:pop-in .18s ease-out}
             เริ่มดูขั้นตอนที่ 1
           </a>
           <a class="btn btn-secondary" href="#prep">สิ่งที่ต้องเตรียม</a>
+          <a class="btn btn-secondary" href="#faq">คำถามที่พบบ่อย (Q&amp;A)</a>
         </div>
         <p class="golive">เริ่มใช้งานจริงกับซัพพลายเออร์ <strong>14 ธ.ค. 2569</strong></p>
       </div>
@@ -335,6 +408,63 @@ dialog.pop[open]{animation:pop-in .18s ease-out}
     </div>
   </section>
 
+
+  <section class="block" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label">Q&amp;A</p>
+        <h2 id="faq-h">คำถาม–คำตอบ Online Invoice Entry และ Fast Lane</h2>
+        <p>รวมคำถามจากการอบรม Supplier วันที่ 1–2 ธันวาคม 2026 ทั้งหมด 54 ข้อ · เริ่มใช้งานจริง 14 ธันวาคม 2026</p>
+      </div>
+
+      <div class="qa-area">
+      <div class="qa-tools">
+        <div class="qa-search">
+          <label for="qa-q" class="sr">ค้นหาคำถาม</label>
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13.2 13.2 3.8 3.8"/></svg>
+          <input id="qa-q" type="search" placeholder="ค้นหา เช่น Milk run, Booking, A4, Google Sheet" autocomplete="off">
+        </div>
+        <div class="chips" role="group" aria-label="กรองตามหมวด"><button type="button" class="chip" data-cat="all" aria-pressed="true">ทั้งหมด <span>54</span></button><button type="button" class="chip" data-cat="start" aria-pressed="false">การติดต่อ การเริ่มใช้งาน และ User <span>11</span></button><button type="button" class="chip" data-cat="booking" aria-pressed="false">การจัดการ Booking <span>7</span></button><button type="button" class="chip" data-cat="invoice" aria-pressed="false">การจัดการ Invoice และการจัดรถ <span>10</span></button><button type="button" class="chip" data-cat="label" aria-pressed="false">การติด Delivery Ticket และ Label <span>9</span></button><button type="button" class="chip" data-cat="delivery" aria-pressed="false">การเลือกรูปแบบการส่งสินค้า และ Milk-run <span>13</span></button><button type="button" class="chip" data-cat="ticket" aria-pressed="false">รูปแบบและเงื่อนไขของ Delivery Ticket <span>4</span></button></div>
+        <div class="qa-meta">
+          <span id="qa-count" aria-live="polite">แสดง 54 จาก 54 ข้อ</span>
+          <button type="button" class="linkbtn" id="qa-toggle">เปิดคำตอบทั้งหมด</button>
+        </div>
+      </div>
+
+      <div class="qa-list" id="qa-list">
+        <section class="qa-group" data-cat="start" aria-labelledby="qg-start"><h3 id="qg-start"><span class="qa-range">ข้อ 1–11</span>การติดต่อ การเริ่มใช้งาน และ User</h3><details class="qa" id="q-1"><summary><span class="qa-n">ข้อ 1</span><span class="qa-q">รบกวนขอเบอร์ติดต่อผู้รับผิดชอบ เรื่อง Online Invoice Entry &amp; Fast Lane หน่อยได้หรือไม่ค่ะ</span><svg class="qa-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></summary><div class="qa-a"><span class="qa-a-label">คำตอบ</span><p>ถ้ามีข้อสงสัยให้ติดต่อ PIC จัดซื้อของทาง Supplier ได้เลยนะคะ</p></div></details><details class="qa" id="q-2"><summary><span class="qa-n">ข้อ 2</span><span class="qa-q">ถ้า Cost unmatch จะต้องทำยังไง</span><svg class="qa-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></summary><div class="qa-a"><span class="qa-a-label">คำตอบ</span><p>ส่งข้อมูลให้ทาง Cost ทราบและแก้ไขภายในวัน</p></div></details><details class="qa" id="q-3"><summary><span class="qa-n">ข้อ 3</span><span class="qa-q">ส่งงานที่โรงงานไหนคะ ซอย8 (APC-2) หรือซอย 12 (APC-1)</span><svg class="qa-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></summary><div class="qa-a"><span class="qa-a-label">คำตอบ</span><p>ทั้ง 2 โรงงานค่ะ</p></div></details><details class="qa" id="q-4"><summary><span class="qa-n">ข้อ 4</span><span class="qa-q">รบกวนลิงค์เวป และ User เพื่อให้เข้าไปเทส และนำ template ให้โปรแกรมเมอร์ช่วยทำไฟล์ในการ import ข้อมูลให้ด้วยค่ะ</span><svg class="qa-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></summary><div class="qa-a"><span class="qa-a-label">คำตอบ</span><p>รบกวนขออีเมลติดต่อครับเพื่อส่งไฟล์ template</p><p>ส่วนเรื่องการเทส หลังจาก Implement ไปแล้วจะมีการอบรม onsite เพื่อเข้ามาร่วมเทสและทำความเข้าใจระบบ NAPS ครับ</p></div></details><details class="qa" id="q-5"><summary><span class="qa-n">ข้อ 5</span><span class="qa-q">ถ้ามีสินค้ากำหนดส่งวันที่ 14 Dec&#x27;26 หรือวันที่ 15 Dec&#x27;26 ถ้าไม่สามารถจัดทำเอกสารได้ทัน วันที่ 15 สามารถใช้กระบวนการเดิมไปก่อนได้ไหมคะ</span><svg class="qa-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></summary><div class="qa-a"><span class="qa-a-label">คำตอบ</span><p>ถ้าไม่ทันแจ้งได้ค่ะ ว่าจะเริ่มใช้ได้เมื่อไหร่ รอบส่งถัดไป ค่อยเริ่มมาใช้ Fast-Lane แบบนี้ได้ค่ะ และ supplier ต้องอัพเดตถึงปัญหาว่าทำไมถึงเริ่มไม่ได้ อาจจะแจ้งส่งกลับมาให้กับทางทีม Procurement ทราบ</p></div></details><details class="qa" id="q-6"><summary><span class="qa-n">ข้อ 6</span><span class="qa-q">สามารถเห็นเมนูได้แล้วใช่มั้ยคะ? เริ่มใช้งานระบบวันไหน?</span><svg class="qa-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></summary><div class="qa-a"><span class="qa-a-label">คำตอบ</span><p>จะเริ่มเปิดให้ทดลองใช้ในวันที่ 14 Dec&#x27;26</p></div></details><details class="qa" id="q-7"><summary><span class="qa-n">ข้อ 7</span><span class="qa-q">manual ที่อธิบายนี้ จะมี แชร์ให้ Supplier หรือไม่คะ?</span><svg class="qa-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></summary><div class="qa-a"><span class="qa-a-label">คำตอบ</span><p>หลังจากการประชุมจะมีแชร์ให้ในระบบ NAPS สามารถเข้าไป Download ได้วันศุกร์ที่ 4 Dec ค่ะ</p></div></details><details class="qa" id="q-8"><summary><span class="qa-n">ข้อ 8</span><span class="qa-q">ถ้าต้องการเพิ่ม User สามารถเพิ่มได้หรือไม่และไม่มีค่าใช้จ่ายเพิ่มเติมใช่หรือไม่?</span><svg class="qa-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></summary><div class="qa-a"><span class="qa-a-label">คำตอบ</span><p>1. User ที่มีการใช้งานอยู่แล้วสามารถแจ้งกลับมาได้ว่าต้องการใช้ฟังก์ชั่นไหน เพิ่มเติม</p><p>2. User ใหม่สามารถแจ้งกับ PIC จัดซื้อที่ติดต่ออยู่แล้วได้เลยค่ะโดยเพิ่มได้ไม่มีค่าใช้จ่ายแต่จะต้องพิจารณาถึงความจำเป็นของ User นั้นๆ</p></div></details><details class="qa" id="q-9"><summary><span class="qa-n">ข้อ 9</span><span class="qa-q">การ Booking User จะถูกแยกว่าเป็น User แบบไหน-(2W or 4W) แต่ปัจจุบันมี User เดียวที่เห็นทุก PO</span><svg class="qa-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></summary><div class="qa-a"><span class="qa-a-label">คำตอบ</span><p>ทาง supplier สามารถแจ้งความประสงค์ในการแยก User แต่ละ APC ได้ แจ้งมาทาง PIC จัดซื้อได้</p></div></details><details class="qa" id="q-10"><summary><span class="qa-n">ข้อ 10</span><span class="qa-q">ในระบบ NAPS สามารถใช้ได้กี่ User คะ</span><svg class="qa-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></summary><div class="qa-a"><span class="qa-a-label">คำตอบ</span><p>1 User ID (Certificate) สามารถใช้งานได้กับคอมพิวเตอร์เพียง 1 เครื่องเท่านั้นค่ะ</p></div></details><details class="qa" id="q-11"><summary><span class="qa-n">ข้อ 11</span><span class="qa-q">ปกติจะต้องมีการไปรับ sticker เพื่อติดกับชิ้นงาน สอบถามว่า Process นี้ยังต้องไปรับ Sticker และติดกับงานอีกมั้ยคะ</span><svg class="qa-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></summary><div class="qa-a"><span class="qa-a-label">คำตอบ</span><p>ถ้ามาส่งสินค้าและต้องการมารับ Sticker ก็สามารถรับได้ปกติค่ะ</p></div></details></section><section class="qa-group" data-cat="booking" aria-labelledby="qg-booking"><h3 id="qg-booking"><span class="qa-range">ข้อ 12–18</span>การจัดการ Booking</h3><details class="qa" id="q-12"><summary><span class="qa-n">ข้อ 12</span><span class="qa-q">Booking Date &amp; Time สามารถแก้ไขได้หรือไม่?</span><svg class="qa-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></summary><div class="qa-a"><span class="qa-a-label">คำตอบ</span><p>สามารถแก้ไขเวลาได้ล่วงหน้าก่อนการส่ง 1 ชม.</p></div></details><details class="qa" id="q-13"><summary><span class="qa-n">ข้อ 13</span><span class="qa-q">จองคิวรถก่อนเปิด INVOICE สามารถจองคิวรถ</span><svg class="qa-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></summary><div class="qa-a"><span class="qa-a-label">คำตอบ</span><p>ไม่ได้ ต้องทำการ Load INV ในระบบก่อนที่จะทำการ Booking ได้</p></div></details><details class="qa" id="q-14"><summary><span class="qa-n">ข้อ 14</span><span class="qa-q">ถ้าตอนเกิดเหตุฉุกเฉินที่มีรายละเอียดรถบรรทุกที่ต้องเปลี่ยน สามารถเปลี่ยนได้มั้ย</span><svg class="qa-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></summary><div class="qa-a"><span class="qa-a-label">คำตอบ</span><p>เปลี่ยนข้อมูลได้ และก็สามารถติดต่อโดยตรงได้</p></div></details><details class="qa" id="q-15"><summary><span class="qa-n">ข้อ 15</span><span class="qa-q">เราจะมองเห็นใน Fast Lane ว่าเวลาไหนสามารถส่งได้หรือไม่ได้ กลัวว่าจะจองซ้ำกับ Supplier อื่น</span><svg class="qa-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></summary><div class="qa-a"><span class="qa-a-label">คำตอบ</span><p>ถ้าช่อง เป็นทึบคือ มีคนอื่นจองแล้ว ไม่ต้องกลัวซ้ำค่ะ</p></div></details><details class="qa" id="q-16"><summary><span class="qa-n">ข้อ 16</span><span class="qa-q">จอง INVOICE แล้ว สามารถเข้าไปแก้ไขได้ไหมคะ เช่นกรณีเปลี่ยนเลขที่บิลและวันที่ แก้ไขจำนวนหรือลบรายการออก</span><svg class="qa-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></summary><div class="qa-a"><span class="qa-a-label">คำตอบ</span><p>ได้ค่ะ</p></div></details><details class="qa" id="q-17"><summary><span class="qa-n">ข้อ 17</span><span class="qa-q">เราต้องเข้าไป PRINT TICKETก่อน ถึงจะจองรถใช่ไหมค่ะ</span><svg class="qa-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></summary><div class="qa-a"><span class="qa-a-label">คำตอบ</span><p>ใช่ครับ ทาง Supplier ต้องดำเนินการปริ้น delivery ticket ก่อนทำการจองคิว Fast lane</p></div></details><details class="qa" id="q-18"><summary><span class="qa-n">ข้อ 18</span><span class="qa-q">ถ้ารอบจองรถเต็ม สามารถเข้าไปส่งงานได้เลยมั้ยค่ะ</span><svg class="qa-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></summary><div class="qa-a"><span class="qa-a-label">คำตอบ</span><p>ในระบบจะไม่ให้เราจองค่ะ จะต้องเปลี่ยนวันหรือเวลาอื่นแทนค่ะ และถ้ามาโดยไม่จองจะเป็น walk in แทนค่ะ</p></div></details></section><section class="qa-group" data-cat="invoice" aria-labelledby="qg-invoice"><h3 id="qg-invoice"><span class="qa-range">ข้อ 19–28</span>การจัดการ Invoice และการจัดรถ</h3><details class="qa" id="q-19"><summary><span class="qa-n">ข้อ 19</span><span class="qa-q">หัวข้อ Supplier INV Entry : Upload Excel สามารถโหลดได้หลาย INV หรือไม่?</span><svg class="qa-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></summary><div class="qa-a"><span class="qa-a-label">คำตอบ</span><p>1. ในปัจจุบันสามารถใส่ได้แค่ Invoice เดียวแต่สามารถได้หลาย PO</p><p>2. ใส่ได้มากที่สุด 200 PO และสามารถส่ง PO แล้วมีหลาย Pallet</p><p>3. ซึ่งมีการเก็บ Feedback ไว้ซึ่งอาจจะสามารถทำได้ภายหลังจาก Go-Live (14 Dec&#x27;26) 2 เดือน</p></div></details><details class="qa" id="q-20"><summary><span class="qa-n">ข้อ 20</span><span class="qa-q">สามารถแยก PO ได้มั้ย เช่น มี 1 P/N มี 24 ชิ้น แล้วจะแยกเป็น 3 PO สามารถทำได้หรือไม่?</span><svg class="qa-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></summary><div class="qa-a"><span class="qa-a-label">คำตอบ</span><p>ยังไม่สามารถทำได้</p></div></details><details class="qa" id="q-21"><summary><span class="qa-n">ข้อ 21</span><span class="qa-q">ถ้ารถที่เราไปส่งงาน มี 5 invoice แต่เราทำ Delivery Ticket ได้แค่ 3 invoice จะมีผลต่อการจัดส่งหน้างานมั้ยค่ะ</span><svg class="qa-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></summary><div class="qa-a"><span class="qa-a-label">คำตอบ</span><p>ยังรับงานได้ครับ แต่อีก 2 invoice ที่ไม่มี Delivery Ticket ทาง WH จะต้องรับแบบ manual ซึ่งใช้เวลานานกว่าครับ</p></div></details><details class="qa" id="q-22"><summary><span class="qa-n">ข้อ 22</span><span class="qa-q">Invoice ต้นฉบับที่เป็นกระดาษยังต้องส่งเข้าไปพร้อมส่งงานไหม</span><svg class="qa-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></summary><div class="qa-a"><span class="qa-a-label">คำตอบ</span><p>Invoice ต้นฉบับยังจำเป็นต้องส่งไปพร้อมกับงานครับ</p></div></details><details class="qa" id="q-23"><summary><span class="qa-n">ข้อ 23</span><span class="qa-q">INVOICE ที่ Upload เข้าไปแล้วสามารถแก้ไขได้ไหมค่ะ</span><svg class="qa-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></summary><div class="qa-a"><span class="qa-a-label">คำตอบ</span><p>หากนำขึ้นระบบ NAPS แล้ว จะไม่สามารถแก้ไขข้อมูลได้ จำเป็นต้องลบ/ยกเลิกข้อมูลบน NAPS แล้วอัปโหลดใหม่ครับ</p></div></details><details class="qa" id="q-24"><summary><span class="qa-n">ข้อ 24</span><span class="qa-q">PART เราส่งที่อื่นแล้วนำเฉพาะinvoice ส่ง ASH เราต้องทำใน NAPS อีกหรือไม่</span><svg class="qa-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></summary><div class="qa-a"><span class="qa-a-label">คำตอบ</span><p>ไม่บังคับครับ แต่แนะนำให้คีย์ Invoice ผ่านระบบ NAPS เพื่อตรวจสอบความถูกต้องของข้อมูลก่อนนำส่งครับ</p></div></details><details class="qa" id="q-25"><summary><span class="qa-n">ข้อ 25</span><span class="qa-q">จะเริ่มใช้งานระบบในวันที่ 14 ธันวาคม จะสามารถเห็น Supplier invoice ในระบบ NAPS ได้ประมาณวันไหน เนื่องจากออก INV ล่วงหน้า</span><svg class="qa-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></summary><div class="qa-a"><span class="qa-a-label">คำตอบ</span><p>จะเห็นเมนู supplier invoice ในวันที่ 14/12/2026 เป็นต้นไปครับ</p></div></details><details class="qa" id="q-26"><summary><span class="qa-n">ข้อ 26</span><span class="qa-q">Template format สำหรับ upload ให้เพิ่มช่อง Inv. date &amp; Inv. No. ได้ไหม</span><svg class="qa-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></summary><div class="qa-a"><span class="qa-a-label">คำตอบ</span><p>ณ ตอนนี้ยังไม่สามารถใช้งานได้ อย่างไรก็ตาม Requirement นี้ได้มีการเก็บ feedback ไปแล้วในรอบทดลองใช้งานครับ</p></div></details><details class="qa" id="q-27"><summary><span class="qa-n">ข้อ 27</span><span class="qa-q">รถขนส่ง 1 คันมีการส่งสินค้าทั้ง 2 WHสามารถได้หรือไม่?</span><svg class="qa-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></summary><div class="qa-a"><span class="qa-a-label">คำตอบ</span><p>สามารถจองได้ แต่ว่าต้องมีการเปลี่ยน Location เวลา ทะเบียนและ User</p></div></details><details class="qa" id="q-28"><summary><span class="qa-n">ข้อ 28</span><span class="qa-q">ถ้า 1 invoice แต่รถหลายคัน ทำได้หรือไม่</span><svg class="qa-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></summary><div class="qa-a"><span class="qa-a-label">คำตอบ</span><p>หาก 1 Invoice แต่เป็นรถหลายคัน ทาง Supplier จำเป็นต้องจองคิวส่งงานติดต่อกันมากกว่า 1 ช่อง (สูงสุด 3 ช่อง) เพื่อให้การรับสินค้าสามารถทำได้ครับ</p></div></details></section><section class="qa-group" data-cat="label" aria-labelledby="qg-label"><h3 id="qg-label"><span class="qa-range">ข้อ 29–37</span>การติด Delivery Ticket และ Label</h3><details class="qa" id="q-29"><summary><span class="qa-n">ข้อ 29</span><span class="qa-q">supplier : ส่งน้ำมันหรือแบบถุงพลาสติกยังต้องติด Delivery Ticket ที่ตัวชิ้นงานหรือไม่? และหากเป็นเศษต้องติดอย่างไร</span><svg class="qa-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></summary><div class="qa-a"><span class="qa-a-label">คำตอบ</span><p>1. ต้องติดเหมือนเดิมแต่จะเป็นการ Group ของ PO และสินค้านั้นๆไม่ได้ ต้องทำการติดทุกตัว</p><p>2. ติดตัว Delivery Ticket ที่แนะนำให้ติดที่ถุงเศษ</p><p>3. ไม่ควรติดที่ Pallet ควรติดที่ชิ้นงาน</p></div></details><details class="qa" id="q-30"><summary><span class="qa-n">ข้อ 30</span><span class="qa-q">P/N : 2W - มันจะรวมสินค้าทั้งหมดขอติดที่ Pallet ได้มั้ย?</span><svg class="qa-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></summary><div class="qa-a"><span class="qa-a-label">คำตอบ</span><p>ให้ Part Tag ควรติดกับ Delivery Tag คู่กันเพื่อให้เช็คงานง่าย</p></div></details><details class="qa" id="q-31"><summary><span class="qa-n">ข้อ 31</span><span class="qa-q">SRI_milk run : Part Tag_ออก INV INV จะออกไม่ได้ถ้าไม่ได้มีการตัดสต็อก P/N มากกว่า 1 Pallet จะขอไม่ติด Delivery Ticket</span><svg class="qa-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></summary><div class="qa-a"><span class="qa-a-label">คำตอบ</span><p>ก่อนส่งมอบงานไม่มีเอกสาร หรือ Process ในการตรวจสอบว่าทำการส่งมอบจึงยังต้องมีการติดเอกสาร Delivery Ticket อยู่ค่ะ</p></div></details><details class="qa" id="q-32"><summary><span class="qa-n">ข้อ 32</span><span class="qa-q">ถ้ากรณีชิ้นงานเป็นชิ้นเล็กๆ หลายถุงใน1 กล่อง จะต้องติดยังไงคะ</span><svg class="qa-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></summary><div class="qa-a"><span class="qa-a-label">คำตอบ</span><p>แปะเอกสารที่หน้ากล่องได้ค่ะ</p></div></details><details class="qa" id="q-33"><summary><span class="qa-n">ข้อ 33</span><span class="qa-q">สอบถามค่ะ งาน 1 PO เราจัด 12 พาเลท ตัว Delivery Ticket เราติดแค่ 1 พาเลทได้ใช่ไหมคะ</span><svg class="qa-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></summary><div class="qa-a"><span class="qa-a-label">คำตอบ</span><p>ได้ค่ะ</p></div></details><details class="qa" id="q-34"><summary><span class="qa-n">ข้อ 34</span><span class="qa-q">ถ้าเราทำ Delivery Ticket แล้วแต่ไปถึงหน้างานจริง งานที่ส่งยังมีไม่ตรงตาม Delivery Ticket ที่ออกในกรณีนี้จะสามารถทำไงได้บ้างครับสามารถรับงานได้ตามปกติไหมครับ</span><svg class="qa-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></summary><div class="qa-a"><span class="qa-a-label">คำตอบ</span><p>ทาง Supplier ดำเนินการลบ Invoice ที่คีย์เข้าผ่าน NAPS เพื่อให้ทาง WH ดำเนินการรับแบบ manual ครับ</p></div></details><details class="qa" id="q-35"><summary><span class="qa-n">ข้อ 35</span><span class="qa-q">การติด Tax บาร์โค๊ด ต้องติด ข้างในถุงหรือนอกถุงคะ กรณี Pack ใส่ถุง</span><svg class="qa-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></summary><div class="qa-a"><span class="qa-a-label">คำตอบ</span><p>กรณีที่แพคใส่ถุงให้ทำการติด delivery ticket นอกตัวถุงครับ</p></div></details><details class="qa" id="q-36"><summary><span class="qa-n">ข้อ 36</span><span class="qa-q">Ticket จำเป็นต้องติดที่หน้ากล่องเท่านั้น หรือติดไปกับ Invoice ก็ได้</span><svg class="qa-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></summary><div class="qa-a"><span class="qa-a-label">คำตอบ</span><p>จำเป็นต้องติดที่หน้ากล่องหรือภาชนะตัวงานของทาง Supplier เพื่อเป็นการตรวจเช็คงานกับรายการใน Invoice ของทาง Suppliers และทำให้การรับงานของทาง APC สามารถทำได้รวดเร็วขึ้น</p></div></details><details class="qa" id="q-37"><summary><span class="qa-n">ข้อ 37</span><span class="qa-q">มีมาตรฐานในการติดdelivery ticketไหมคะ ต้องติดแบบไหน</span><svg class="qa-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></summary><div class="qa-a"><span class="qa-a-label">คำตอบ</span><p>จำเป็นต้องติดที่กล่องของงาน หรือภาชนะของ Supplier ในจุดที่มองเห็น หากงานชุดนั้นเป็นงานเศษให้ดำเนินการติดที่กล่องเศษครับ</p></div></details></section><section class="qa-group" data-cat="delivery" aria-labelledby="qg-delivery"><h3 id="qg-delivery"><span class="qa-range">ข้อ 38–50</span>การเลือกรูปแบบการส่งสินค้า และ Milk-run</h3><details class="qa" id="q-38"><summary><span class="qa-n">ข้อ 38</span><span class="qa-q">ถ้ามี Delivery tag ไม่ต้องมี Delivery Barcode</span><svg class="qa-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></summary><div class="qa-a"><span class="qa-a-label">คำตอบ</span><p>ทาง supplier สามารถใช้ delivery barcode ได้หากไม่ได้ทำการจอง Fast lane มาครับ อย่างไรก็ตามแนะนำว่าดำเนินการส่งงานแบบมี delivery ticket เพื่อให้การส่งงานและการจัดงานของทาง supplier สามารถทำได้รวดเร็วและตรวจสอบได้</p><p>supplier ต้องอัพเดตถึงปัญหาว่าทำไมถึงเริ่มไม่ได้ อาจจะแจ้งส่งกลับมาให้กับทางทีม Procurement ทราบ</p></div></details><details class="qa" id="q-39"><summary><span class="qa-n">ข้อ 39</span><span class="qa-q">เริ่มใช้งานในวันที่จัดส่งสินค้าในวันที่ 14/12/2026 เป็นต้นไป แล้วเอกสาร Delivery Sheet ก็จะยกเลิกไม่ต้องแนบตอนจัดส่งสินค้าแล้วใช่ไหมคะ</span><svg class="qa-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></summary><div class="qa-a"><span class="qa-a-label">คำตอบ</span><p>Booking แบบ Fast Lane จะถือว่าเป็น Option ให้กับ supplier ในการมาส่งสินค้าที่ APC</p><p>หาก supplier มีการคีย์ผ่าน NAPS และมี Delivery ticket แล้ว ยกเลิก Delivery Sheet Barcode ได้ค่ะ แต่หากยังไม่ได้คีย์ผ่าน NAPS ให้คง Delivery sheet ค่ะ เพราะจะเป็นการ Booking แบบปกติ</p></div></details><details class="qa" id="q-40"><summary><span class="qa-n">ข้อ 40</span><span class="qa-q">ถ้ามี ทำ Ticket ใน NAPS แล้วแต่ไม่จอง Fast lane ก็ได้ใช่ไหมครับ รถส่งหลายที่ ไม่สามารถระบุเวลาที่แน่นอนได้</span><svg class="qa-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></summary><div class="qa-a"><span class="qa-a-label">คำตอบ</span><p>ได้ค่ะ ไม่ต้องจอง Fast Lane ก็ได้ค่ะ ก็จะกลายเป็นการส่งสินค้าแบบปกติ (Walk in)</p></div></details><details class="qa" id="q-41"><summary><span class="qa-n">ข้อ 41</span><span class="qa-q">การส่งแบบ Normal walk-in ยังมีอยู่หรือไม่?</span><svg class="qa-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></summary><div class="qa-a"><span class="qa-a-label">คำตอบ</span><p>ยังมีอยู่ซึ่งจะใช้ Delivery Sheet</p></div></details><details class="qa" id="q-42"><summary><span class="qa-n">ข้อ 42</span><span class="qa-q">ถ้าขอใช้ Delivery Sheet เหมือนเดิม ก็ยังต้องเข้าไปคีย์ข้อมูล INV. ในระบบ APC มั้ยคะ</span><svg class="qa-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></summary><div class="qa-a"><span class="qa-a-label">คำตอบ</span><p>ไม่จำเป็นต้องคีย์ใน NAPS สามารถส่งงานแบบเดิมได้ (Walk-in / Milk run) แต่จะไม่สามารถจอง Fast lane ได้ เนื่องจาก Fast lane ต้องใช้ Delivery Ticket จาก NAPS</p></div></details><details class="qa" id="q-43"><summary><span class="qa-n">ข้อ 43</span><span class="qa-q">การจองแบบ Fast-Lane แบบเก่ายังใช้ได้อยู่ใช่มั้ย</span><svg class="qa-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></summary><div class="qa-a"><span class="qa-a-label">คำตอบ</span><p>เมื่อมีการนำระบบนี้มาใช้แล้ว จะยกเลิกการจอง Fast lane ผ่าน Google Sheet ตั้งแต่วันที่ 14/12/2026 เป็นต้นไปครับ</p></div></details><details class="qa" id="q-44"><summary><span class="qa-n">ข้อ 44</span><span class="qa-q">ถ้าทำ Delivery Ticket ไม่ครบในรอบจัดส่งนั้น หน้างานสามารถรับงานได้ไหม</span><svg class="qa-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></summary><div class="qa-a"><span class="qa-a-label">คำตอบ</span><p>สามารถรับงานได้ครับ แต่ invoice ที่ไม่มี Delivery Ticket ทาง WH จะต้องรับแบบ manual ซึ่งอาจใช้เวลานานกว่า จึงแนะนำให้ทำ Delivery Ticket ให้ครบทุก invoice ในรอบจัดส่งครับ</p></div></details><details class="qa" id="q-45"><summary><span class="qa-n">ข้อ 45</span><span class="qa-q">ถ้าไม่ทำ Fast lane สามารถส่งงานโดย walk-in ได้ปกติใช่ไหม</span><svg class="qa-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></summary><div class="qa-a"><span class="qa-a-label">คำตอบ</span><p>ทาง supplier สามารถดำเนินการส่งสินค้าแบบ walk-in ได้ตามปกติครับ</p></div></details><details class="qa" id="q-46"><summary><span class="qa-n">ข้อ 46</span><span class="qa-q">ตั้งแต่ 14/12 เป็นต้นไป ยังจองใน Google Sheet ได้ไหม</span><svg class="qa-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></summary><div class="qa-a"><span class="qa-a-label">คำตอบ</span><p>ไม่สามารถจองได้แล้ว ระบบ Fast lane จะนำขึ้นเว็บ NAPS ครับ</p></div></details><details class="qa" id="q-47"><summary><span class="qa-n">ข้อ 47</span><span class="qa-q">การกรอกข้อมูลต้องใส่แบบไหนในกรณี Milk-Run</span><svg class="qa-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></summary><div class="qa-a"><span class="qa-a-label">คำตอบ</span><p>งานที่เป็น Milk-Run ต้องตอบแบบ &quot;N&quot;</p></div></details><details class="qa" id="q-48"><summary><span class="qa-n">ข้อ 48</span><span class="qa-q">กรณี milk run รับไม่หมดใน 1 รอบ ๆ สิ้นเดือนต้องทำอย่างไร</span><svg class="qa-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></summary><div class="qa-a"><span class="qa-a-label">คำตอบ</span><p>อันนี้เป็นเรื่องปัญหาการรับงานใช่ไหมคะ รบกวนแจ้งปัญหาแยก มาที่ จัดซื้อที่ดูแล</p></div></details><details class="qa" id="q-49"><summary><span class="qa-n">ข้อ 49</span><span class="qa-q">กรณีส่งงานที่ HLAS หรือแบบ Milk-run เกี่ยวข้องหรือไม่ครับ</span><svg class="qa-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></summary><div class="qa-a"><span class="qa-a-label">คำตอบ</span><p>กรณีส่งงานโดยทาง HLAS ทาง supplier ดำเนินการบันทึกข้อมูลลงบนระบบ NAPS และออกdelivery ticket ครับ ส่วน Fast-Lane ดำเนินการโดยทางขนส่ง HLAS หรือทาง Milk-run ครับ</p></div></details><details class="qa" id="q-50"><summary><span class="qa-n">ข้อ 50</span><span class="qa-q">สอบถามค่ะ ถ้าใช้ Milk run สามารถเลือกใช้แบบ Delivery Sheet หรือว่าจะต้องเปลี่ยนเป็นในระบบ NAPS เท่านั้นคะ ปัจจุบันใช้ NAPS ในการคอนเฟิร์มออเดอร์ค่ะ</span><svg class="qa-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></summary><div class="qa-a"><span class="qa-a-label">คำตอบ</span><p>ไม่จำเป็นต้องคีย์ใน NAPS สามารถส่งงานแบบเดิมได้ (Walk-in / Milk run) แต่จะไม่สามารถจอง Fast lane ได้ เนื่องจาก Fast lane ต้องใช้ Delivery Ticket จาก NAPS</p></div></details></section><section class="qa-group" data-cat="ticket" aria-labelledby="qg-ticket"><h3 id="qg-ticket"><span class="qa-range">ข้อ 51–54</span>รูปแบบและเงื่อนไขของ Delivery Ticket</h3><details class="qa" id="q-51"><summary><span class="qa-n">ข้อ 51</span><span class="qa-q">Delivery Ticket สามารถใช้กระดาษ A4 ได้หรือไม่?</span><svg class="qa-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></summary><div class="qa-a"><span class="qa-a-label">คำตอบ</span><p>ใช่ครับ Delivery ticket สามารถปริ้นกระดาษ A4 โดยใช้เลเซอร์ปริ้นเตอร์ได้ครับ</p></div></details><details class="qa" id="q-52"><summary><span class="qa-n">ข้อ 52</span><span class="qa-q">ถ้ามีการบันทึกผิดจากความจริงต้องใส่ข้อมูลเป็น Y แต่ไปใส่ N</span><svg class="qa-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></summary><div class="qa-a"><span class="qa-a-label">คำตอบ</span><p>จะไม่มี Delivery Ticket ออกมา</p></div></details><details class="qa" id="q-53"><summary><span class="qa-n">ข้อ 53</span><span class="qa-q">Delivery Ticket สามารถลดขนาดกระดาษ A4 ได้หรือไม่</span><svg class="qa-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></summary><div class="qa-a"><span class="qa-a-label">คำตอบ</span><p>ปัจจุบันเวลาปริ้นเอกสารมาจะเป็นขนาด A4 แต่ได้มีการบันทึกข้อมูลในการที่จะปรับขนาดใน Step ต่อไปค่ะ</p></div></details><details class="qa" id="q-54"><summary><span class="qa-n">ข้อ 54</span><span class="qa-q">ขอตัวอย่าง Delivery Ticket</span><svg class="qa-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></summary><div class="qa-a"><span class="qa-a-label">คำตอบ</span><p>ทางทีมจัดซื้อจะทำการจัดส่งให้อีกครั้ง</p><p class="qa-see"><a href="#ticket-example">ดูตัวอย่าง Delivery Ticket ด้านล่าง</a></p></div></details></section>
+        <div class="qa-empty" id="qa-empty" hidden>
+          <p>ไม่พบคำถามที่ตรงกับคำค้นนี้ ลองใช้คำอื่น หรือสอบถามเราโดยตรง</p>
+          <button type="button" class="btn btn-secondary" data-open-contact>ติดต่อสอบถาม</button>
+        </div>
+      </div>
+      </div>
+
+      <div class="dt-block" aria-labelledby="dt-h">
+        <div class="sec-head">
+          <p class="label">Delivery Ticket</p>
+          <h2 id="dt-h">สรุปการพิมพ์และการติด Delivery Ticket</h2>
+        </div>
+        <ul class="tips"><li class="tip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M6 8V3h8v5M6 14H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-2"/><path d="M6 12h8v5H6z"/></svg><h4>พิมพ์บนกระดาษ A4</h4><p>ใช้เลเซอร์ปริ้นเตอร์ได้ การลดขนาดกระดาษบันทึกไว้ปรับภายหลัง</p><p class="tip-ref">อ้างอิงข้อ <a href="#q-51">51</a>, <a href="#q-53">53</a></p></li><li class="tip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="14" height="13" rx="1"/><path d="M3 8h14M7 2v4M13 2v4M7.5 12.5l1.8 1.8 3.4-3.6"/></svg><h4>พิมพ์ก่อนจองคิว</h4><p>ต้องปริ้น Delivery Ticket ก่อนจึงจองคิว Fast Lane ได้</p><p class="tip-ref">อ้างอิงข้อ <a href="#q-17">17</a></p></li><li class="tip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5 10 3l7 3.5v7L10 17l-7-3.5z"/><path d="M3 6.5 10 10l7-3.5M10 10v7"/><rect x="5.2" y="9.6" width="3" height="2.2" transform="skewY(26)" opacity="0"/></svg><h4>ติดที่หน้ากล่อง</h4><p>ติดที่กล่องหรือภาชนะของ Supplier จุดที่มองเห็น ไม่ใช่แนบไปกับ Invoice</p><p class="tip-ref">อ้างอิงข้อ <a href="#q-36">36</a>, <a href="#q-37">37</a></p></li><li class="tip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 3 6.5 10 10l7-3.5z"/><path d="m3 10 7 3.5 7-3.5M3 13.5 10 17l7-3.5"/></svg><h4>ติดเป็นกลุ่มต่อ PO</h4><p>ไม่ต้องติดทุกชิ้น และควรติดคู่กับ Part Tag เพื่อเช็คงานง่าย</p><p class="tip-ref">อ้างอิงข้อ <a href="#q-29">29</a>, <a href="#q-30">30</a></p></li><li class="tip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h10l-1 10H6z"/><path d="M7.5 7V5.5a2.5 2.5 0 0 1 5 0V7"/></svg><h4>งานแพ็คใส่ถุง</h4><p>ติด Ticket ไว้นอกถุง ชิ้นเล็กหลายถุงในกล่องเดียวติดที่หน้ากล่อง</p><p class="tip-ref">อ้างอิงข้อ <a href="#q-32">32</a>, <a href="#q-35">35</a></p></li><li class="tip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h12v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M3 4h14v3H3zM8 10.5h4"/></svg><h4>งานเศษ</h4><p>ติดที่กล่องเศษหรือถุงเศษ</p><p class="tip-ref">อ้างอิงข้อ <a href="#q-29">29</a>, <a href="#q-37">37</a></p></li></ul>
+
+        <figure class="ticket" id="ticket-example" tabindex="-1">
+          <figcaption>
+            <h3>ตัวอย่าง Delivery Ticket</h3>
+            <p>ภาพจากระบบ NAPS (ข้อมูลทดสอบ) ตัวเลขบนภาพตรงกับคำอธิบายด้านล่าง</p>
+          </figcaption>
+          <p class="ticket-hint">เลื่อนภาพไปทางซ้าย–ขวาเพื่อดูทั้งใบ</p>
+          <div class="ticket-scroll">
+            <div class="ticket-img">
+              <img src="delivery-ticket-example.png" width="1291" height="439" loading="lazy" alt="ตัวอย่าง Delivery Ticket จากระบบ NAPS (ข้อมูลทดสอบ) แสดงคลังปลายทาง APC-1, Part no., Qty, Location, Arrival no. พร้อม QR Code, Inbooking slip, Invoice no., PO/ITEM และตาราง Inner/Middle/Outer packing">
+              <span class="mk" style="left:23.24%;top:15.95%" aria-hidden="true">1</span><span class="mk" style="left:28.81%;top:33.03%" aria-hidden="true">2</span><span class="mk" style="left:13.94%;top:50.57%" aria-hidden="true">3</span><span class="mk" style="left:9.14%;top:59.68%" aria-hidden="true">4</span><span class="mk" style="left:24.4%;top:78.59%" aria-hidden="true">5</span><span class="mk" style="left:45.31%;top:6.15%" aria-hidden="true">6</span><span class="mk" style="left:55.38%;top:77.45%" aria-hidden="true">7</span><span class="mk" style="left:61.19%;top:72.44%" aria-hidden="true">8</span><span class="mk" style="left:92.95%;top:25.51%" aria-hidden="true">9</span>
+            </div>
+          </div>
+          <ol class="ticket-legend"><li><span class="mk-l" aria-hidden="true">1</span><span><span class="sr">จุดที่ 1: </span>Delivery Ticket: คลังปลายทาง (APC-1 / APC-2)</span></li><li><span class="mk-l" aria-hidden="true">2</span><span><span class="sr">จุดที่ 2: </span>Part no. / Part name</span></li><li><span class="mk-l" aria-hidden="true">3</span><span><span class="sr">จุดที่ 3: </span>Qty: จำนวนสินค้า</span></li><li><span class="mk-l" aria-hidden="true">4</span><span><span class="sr">จุดที่ 4: </span>Loc: Location</span></li><li><span class="mk-l" aria-hidden="true">5</span><span><span class="sr">จุดที่ 5: </span>Arrival no. พร้อม QR Code</span></li><li><span class="mk-l" aria-hidden="true">6</span><span><span class="sr">จุดที่ 6: </span>Inbooking slip: Arrival no. / Part / Qty</span></li><li><span class="mk-l" aria-hidden="true">7</span><span><span class="sr">จุดที่ 7: </span>Invoice no.: เลข Invoice ที่คีย์ใน NAPS</span></li><li><span class="mk-l" aria-hidden="true">8</span><span><span class="sr">จุดที่ 8: </span>PO / ITEM</span></li><li><span class="mk-l" aria-hidden="true">9</span><span><span class="sr">จุดที่ 9: </span>ตาราง Inner / Middle / Outer packing</span></li></ol>
+        </figure>
+      </div>
+    </div>
+  </section>
+
   <section class="block help" id="help" aria-labelledby="help-h">
     <div class="wrap">
       <div>
@@ -355,7 +485,7 @@ dialog.pop[open]{animation:pop-in .18s ease-out}
 <footer>
   <div class="wrap">
     <span>Logistics Department · Parts Business (APC) · Asian Honda Motor Co., Ltd.</span>
-    <span>อัปเดตล่าสุด 16 พ.ย. 2569</span>
+    <span>อัปเดตล่าสุด 8 ธ.ค. 2569</span>
   </div>
 </footer>
 
@@ -540,6 +670,83 @@ dialog.pop[open]{animation:pop-in .18s ease-out}
         navigator.clipboard.writeText(text).then(done, function(){ b.textContent = "คัดลอกไม่ได้"; });
       }catch(err){ b.textContent = "คัดลอกไม่ได้"; }
     });
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var list = document.getElementById("qa-list"); if(!list) return;
+  var input = document.getElementById("qa-q"), count = document.getElementById("qa-count");
+  var empty = document.getElementById("qa-empty"), toggle = document.getElementById("qa-toggle");
+  var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
+  var items = Array.prototype.slice.call(list.querySelectorAll(".qa"));
+  var groups = Array.prototype.slice.call(list.querySelectorAll(".qa-group"));
+  var total = items.length, cat = "all";
+  items.forEach(function(d){
+    d._q = d.querySelector(".qa-q"); d._qHTML = d._q.innerHTML;
+    d._text = d.textContent.replace(/\s+/g," ").toLowerCase();
+  });
+  function escRe(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+  function apply(){
+    var q = (input.value || "").trim().toLowerCase();
+    var terms = q ? q.split(/\s+/) : [];
+    var shown = 0;
+    items.forEach(function(d){
+      var g = d.closest(".qa-group").getAttribute("data-cat");
+      var ok = (cat === "all" || g === cat) && terms.every(function(t){ return d._text.indexOf(t) !== -1; });
+      d.hidden = !ok; if(ok) shown++;
+      d._q.innerHTML = d._qHTML;
+      if(ok && terms.length){
+        var re = new RegExp("(" + terms.map(escRe).join("|") + ")", "gi");
+        d._q.innerHTML = d._qHTML.replace(re, '<mark class="hl">$1</mark>');
+      }
+    });
+    groups.forEach(function(g){ g.hidden = !g.querySelector(".qa:not([hidden])"); });
+    empty.hidden = shown !== 0;
+    count.textContent = "แสดง " + shown + " จาก " + total + " ข้อ";
+  }
+  var t; input.addEventListener("input", function(){ clearTimeout(t); t = setTimeout(apply, 120); });
+  chips.forEach(function(c){
+    c.addEventListener("click", function(){
+      cat = c.getAttribute("data-cat");
+      chips.forEach(function(x){ x.setAttribute("aria-pressed", x === c ? "true" : "false"); });
+      apply();
+    });
+  });
+  function syncToggle(){
+    var vis = items.filter(function(d){ return !d.hidden; });
+    var allOpen = vis.length && vis.every(function(d){ return d.open; });
+    toggle.textContent = allOpen ? "ปิดคำตอบทั้งหมด" : "เปิดคำตอบทั้งหมด";
+  }
+  toggle.addEventListener("click", function(){
+    var vis = items.filter(function(d){ return !d.hidden; });
+    var open = !vis.every(function(d){ return d.open; });
+    vis.forEach(function(d){ d.open = open; });
+    syncToggle();
+  });
+  items.forEach(function(d){ d.addEventListener("toggle", syncToggle); });
+
+  // #q-12 links: clear filters, open and show that question
+  function openQ(id, focus){
+    var d = document.getElementById(id); if(!d || !d.classList.contains("qa")) return false;
+    if(d.hidden){ input.value = ""; cat = "all"; chips.forEach(function(x){ x.setAttribute("aria-pressed", x.getAttribute("data-cat")==="all" ? "true":"false"); }); apply(); }
+    d.open = true; syncToggle();
+    d.scrollIntoView({block:"start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+    if(focus){ var s = d.querySelector("summary"); if(s) s.focus({preventScroll:true}); }
+    return true;
+  }
+  document.addEventListener("click", function(e){
+    var a = e.target.closest('a[href^="#q-"]'); if(!a) return;
+    e.preventDefault(); var id = a.getAttribute("href").slice(1);
+    if(openQ(id, true)){ try{ history.replaceState(null, "", "#" + id); }catch(err){} }
+  });
+  function fromHash(){ var m = /^#(q-\d+)$/.exec(location.hash); if(m) openQ(m[1], false); }
+  window.addEventListener("hashchange", fromHash); fromHash();
+
+  // buttons that open the contact pop-up
+  document.querySelectorAll("[data-open-contact]").forEach(function(b){
+    b.addEventListener("click", function(){ var o = document.getElementById("open-contact"); if(o) o.click(); });
   });
 })();
 </script>
