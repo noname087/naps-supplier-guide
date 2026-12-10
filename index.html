@@ -193,7 +193,7 @@ dialog.pop[open]{animation:pop-in .18s ease-out}
 .pop-list .v{display:block;font-weight:500;line-height:1.5;margin-top:2px}
 .pop-list .to{display:block;font-size:var(--fs-small);color:var(--ink-2);line-height:1.5;margin-top:2px}
 .pop-list .to b{color:var(--ink);font-weight:500}
-.pop-list .to a{color:var(--primary);font-weight:500;word-break:break-all}
+.pop-list .to a{color:var(--primary);font-weight:500;display:inline-block;white-space:nowrap}
 .pop-list a.v{color:var(--ink)}
 .pop-list a.v:hover{color:var(--primary)}
 .copy{min-height:36px;padding:0 var(--s-3);border:1px solid var(--line);background:var(--surface);border-radius:var(--r-1);font:inherit;font-size:var(--fs-small);color:var(--ink-2);cursor:pointer;white-space:nowrap}
@@ -343,9 +343,9 @@ dialog.pop[open]{animation:pop-in .18s ease-out}
         <p>เลือกตามเรื่องที่ติดปัญหา เพื่อให้ถึงผู้รับผิดชอบโดยตรง</p>
       </div>
       <ul class="contact">
-        <li><span>Cost</span><div><span class="ct">ติดปัญหาเรื่องราคา (Cost)</span><span class="cto">ติดต่อ <b>แผนก Cost</b> · Asian Honda Motor Co., Ltd.</span></div></li>
-        <li><span>Child incomplete</span><div><span class="ct">ติดปัญหาเรื่องงาน Child part ยังไม่ได้ปล่อย (Child incomplete)</span><span class="cto">ติดต่อ <b>แผนกจัดซื้อ</b> · Asian Honda Motor Co., Ltd.</span></div></li>
-        <li><span>COO</span><div><span class="ct">ติดปัญหาเรื่องประเทศต้นกำเนิดสินค้า (COO)</span><span class="cto">ติดต่อ <b>แผนกจัดซื้อ</b> · Asian Honda Motor Co., Ltd.</span></div></li>
+        <li><span>Cost</span><div><span class="ct">ติดปัญหาเรื่องราคา (Cost)</span><span class="cto">ติดต่อ <b>Purchasing Dept. – Cost Control</b> · <span class="nw">Asian Honda Motor Co., Ltd.</span></span></div></li>
+        <li><span>Child incomplete</span><div><span class="ct">ติดปัญหาเรื่องงาน Child part ยังไม่ได้ปล่อย (Child incomplete)</span><span class="cto">ติดต่อ <b>Purchasing Dept. – Local Procurement</b> · <span class="nw">Asian Honda Motor Co., Ltd.</span></span></div></li>
+        <li><span>COO</span><div><span class="ct">ติดปัญหาเรื่องประเทศต้นกำเนิดสินค้า (COO)</span><span class="cto">ติดต่อ <b>Purchasing Dept. – Local Procurement</b> · <span class="nw">Asian Honda Motor Co., Ltd.</span></span></div></li>
         <li><span>NAPS</span><div><span class="ct">สอบถามการใช้งานระบบ Invoice key-in และ Fast Lane บน NAPS</span><span class="cto">ติดต่อ <a class="contact-link" href="mailto:sopandou@honda.th.com">sopandou@honda.th.com</a></span></div></li>
       </ul>
     </div>
@@ -490,9 +490,9 @@ dialog.pop[open]{animation:pop-in .18s ease-out}
     </button>
   </div>
   <ul class="pop-list">
-    <li><div><span class="k">Cost</span><span class="v">ติดปัญหาเรื่องราคา (Cost)</span><span class="to">ติดต่อ <b>แผนก Cost</b> · Asian Honda Motor Co., Ltd.</span></div></li>
-    <li><div><span class="k">Child incomplete</span><span class="v">ติดปัญหาเรื่องงาน Child part ยังไม่ได้ปล่อย (Child incomplete)</span><span class="to">ติดต่อ <b>แผนกจัดซื้อ</b> · Asian Honda Motor Co., Ltd.</span></div></li>
-    <li><div><span class="k">COO</span><span class="v">ติดปัญหาเรื่องประเทศต้นกำเนิดสินค้า (COO)</span><span class="to">ติดต่อ <b>แผนกจัดซื้อ</b> · Asian Honda Motor Co., Ltd.</span></div></li>
+    <li><div><span class="k">Cost</span><span class="v">ติดปัญหาเรื่องราคา (Cost)</span><span class="to">ติดต่อ <b>Purchasing Dept. – Cost Control</b> · <span class="nw">Asian Honda Motor Co., Ltd.</span></span></div></li>
+    <li><div><span class="k">Child incomplete</span><span class="v">ติดปัญหาเรื่องงาน Child part ยังไม่ได้ปล่อย (Child incomplete)</span><span class="to">ติดต่อ <b>Purchasing Dept. – Local Procurement</b> · <span class="nw">Asian Honda Motor Co., Ltd.</span></span></div></li>
+    <li><div><span class="k">COO</span><span class="v">ติดปัญหาเรื่องประเทศต้นกำเนิดสินค้า (COO)</span><span class="to">ติดต่อ <b>Purchasing Dept. – Local Procurement</b> · <span class="nw">Asian Honda Motor Co., Ltd.</span></span></div></li>
     <li><div><span class="k">NAPS</span><span class="v">สอบถามการใช้งานระบบ Invoice key-in และ Fast Lane บน NAPS</span><span class="to">ติดต่อ <a href="mailto:sopandou@honda.th.com">sopandou@honda.th.com</a></span></div>
         <button class="copy" type="button" data-copy="sopandou@honda.th.com" aria-label="คัดลอกอีเมล sopandou@honda.th.com">คัดลอก</button></li>
   </ul>
