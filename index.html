@@ -201,6 +201,30 @@ dialog.pop[open]{animation:pop-in .18s ease-out}
 .copy.done{border-color:var(--success);color:var(--success)}
 .pop-foot{display:flex;flex-wrap:wrap;gap:var(--s-3);padding:0 var(--s-5) var(--s-5)}
 .pop-foot .btn{flex:1 1 160px}
+/* Receive WH emergency contacts */
+.wh{display:grid;gap:var(--s-3);margin-top:var(--s-3)}
+@media (min-width:600px){.wh{grid-template-columns:1fr 1fr}}
+.wh-card{border:1px solid var(--line);border-radius:var(--r-1);padding:var(--s-3);background:var(--paper)}
+.wh-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s-2);margin-bottom:var(--s-2)}
+.wh-name{font-family:var(--mono);font-size:var(--fs-small);font-weight:500;color:var(--primary)}
+.wh-who{font-weight:500;font-size:var(--fs-small)}
+.wh-lines{list-style:none;margin:0;padding:0;display:grid;gap:var(--s-2)}
+.wh-lines li{display:grid;gap:0;font-size:var(--fs-small);line-height:1.5;border:0;padding:0}
+.wh-lines li + li{border-top:1px dashed var(--line);padding-top:var(--s-2)}
+.wh-lines a{white-space:nowrap;text-decoration:none;color:var(--ink);font-weight:500}
+.wh-lines a:hover{color:var(--primary);text-decoration:underline}
+.wh-lines .wh-tel{color:var(--ink-2);font-weight:400;font-family:var(--mono);font-size:var(--fs-small)}
+.pop-list li .wh{grid-column:1 / -1}
+.pop-list .wh-lines li,.contact .wh-lines li{display:grid;grid-template-columns:none;gap:0;padding:0;border-bottom:0}
+.pop-list .wh-lines li + li{padding-top:var(--s-2)}
+.contact .wh-card{background:transparent;border-color:#3A3E47}
+.contact .wh-name{color:#FF8A9B}
+.contact .wh-who{color:#fff}
+.contact .wh-lines li + li{border-top-color:#3A3E47}
+.contact .wh-lines a{color:#fff}
+.contact .wh-lines .wh-tel{color:#C9CCD3}
+.contact .wh-lines a:hover{color:#C9CCD3}
+@media (min-width:900px){.contact .wh{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -346,7 +370,7 @@ dialog.pop[open]{animation:pop-in .18s ease-out}
         <li><span>Cost</span><div><span class="ct">ติดปัญหาเรื่องราคา (Cost)</span><span class="cto">ติดต่อ <b>Purchasing Dept. – Cost Control</b> · <span class="nw">Asian Honda Motor Co., Ltd.</span></span></div></li>
         <li><span>Child incomplete</span><div><span class="ct">ติดปัญหาเรื่องงาน Child part ยังไม่ได้ปล่อย (Child incomplete)</span><span class="cto">ติดต่อ <b>Purchasing Dept. – Local Procurement</b> · <span class="nw">Asian Honda Motor Co., Ltd.</span></span></div></li>
         <li><span>COO</span><div><span class="ct">ติดปัญหาเรื่องประเทศต้นกำเนิดสินค้า (COO)</span><span class="cto">ติดต่อ <b>Purchasing Dept. – Local Procurement</b> · <span class="nw">Asian Honda Motor Co., Ltd.</span></span></div></li>
-        <li><span>NAPS</span><div><span class="ct">สอบถามการใช้งานระบบ Invoice key-in และ Fast Lane บน NAPS</span><span class="cto">ติดต่อ <a class="contact-link" href="mailto:sopandou@honda.th.com">sopandou@honda.th.com</a></span></div></li>
+        <li><span>ฉุกเฉิน</span><div><span class="ct">กรณีติดปัญหาเรื่องฉุกเฉิน เช่น เปลี่ยนทะเบียนรถหรือยกเลิกคิวจอง</span><span class="cto">สามารถติดต่อทาง <b>Receive WH</b> ได้ที่</span><div class="wh"><div class="wh-card"><div class="wh-head"><span class="wh-name">APC1 : 4W</span><span class="wh-who">คุณปิยฉัตร</span></div><ul class="wh-lines"><li><a href="mailto:receiveapc1_1@honda.th.com">receiveapc1_1@honda.th.com</a><a href="tel:038571001,2100" class="wh-tel">038-571001 ต่อ 2100</a></li></ul></div><div class="wh-card"><div class="wh-head"><span class="wh-name">APC2 : 2W/PP</span><span class="wh-who">คุณอรทัย</span></div><ul class="wh-lines"><li><a href="mailto:receiveapc2_1@honda.th.com">receiveapc2_1@honda.th.com</a><a href="tel:038571001,3114" class="wh-tel">038-571001 ต่อ 3114</a></li><li><a href="mailto:receiveapc2_2@honda.th.com">receiveapc2_2@honda.th.com</a><a href="tel:0623366701" class="wh-tel">062-336-6701</a></li></ul></div></div></div></li>
       </ul>
     </div>
   </section>
@@ -355,7 +379,7 @@ dialog.pop[open]{animation:pop-in .18s ease-out}
 <footer>
   <div class="wrap">
     <span>Logistics Department · Parts Business (APC) · Asian Honda Motor Co., Ltd.</span>
-    <span>อัปเดตล่าสุด 10 ธ.ค. 2569</span>
+    <span>อัปเดตล่าสุด 11 ธ.ค. 2569</span>
   </div>
 </footer>
 
@@ -493,12 +517,8 @@ dialog.pop[open]{animation:pop-in .18s ease-out}
     <li><div><span class="k">Cost</span><span class="v">ติดปัญหาเรื่องราคา (Cost)</span><span class="to">ติดต่อ <b>Purchasing Dept. – Cost Control</b> · <span class="nw">Asian Honda Motor Co., Ltd.</span></span></div></li>
     <li><div><span class="k">Child incomplete</span><span class="v">ติดปัญหาเรื่องงาน Child part ยังไม่ได้ปล่อย (Child incomplete)</span><span class="to">ติดต่อ <b>Purchasing Dept. – Local Procurement</b> · <span class="nw">Asian Honda Motor Co., Ltd.</span></span></div></li>
     <li><div><span class="k">COO</span><span class="v">ติดปัญหาเรื่องประเทศต้นกำเนิดสินค้า (COO)</span><span class="to">ติดต่อ <b>Purchasing Dept. – Local Procurement</b> · <span class="nw">Asian Honda Motor Co., Ltd.</span></span></div></li>
-    <li><div><span class="k">NAPS</span><span class="v">สอบถามการใช้งานระบบ Invoice key-in และ Fast Lane บน NAPS</span><span class="to">ติดต่อ <a href="mailto:sopandou@honda.th.com">sopandou@honda.th.com</a></span></div>
-        <button class="copy" type="button" data-copy="sopandou@honda.th.com" aria-label="คัดลอกอีเมล sopandou@honda.th.com">คัดลอก</button></li>
+    <li><div><span class="k">ฉุกเฉิน</span><span class="v">กรณีติดปัญหาเรื่องฉุกเฉิน เช่น เปลี่ยนทะเบียนรถหรือยกเลิกคิวจอง</span><span class="to">สามารถติดต่อทาง <b>Receive WH</b> ได้ที่</span><div class="wh"><div class="wh-card"><div class="wh-head"><span class="wh-name">APC1 : 4W</span><span class="wh-who">คุณปิยฉัตร</span></div><ul class="wh-lines"><li><a href="mailto:receiveapc1_1@honda.th.com">receiveapc1_1@honda.th.com</a><a href="tel:038571001,2100" class="wh-tel">038-571001 ต่อ 2100</a></li></ul></div><div class="wh-card"><div class="wh-head"><span class="wh-name">APC2 : 2W/PP</span><span class="wh-who">คุณอรทัย</span></div><ul class="wh-lines"><li><a href="mailto:receiveapc2_1@honda.th.com">receiveapc2_1@honda.th.com</a><a href="tel:038571001,3114" class="wh-tel">038-571001 ต่อ 3114</a></li><li><a href="mailto:receiveapc2_2@honda.th.com">receiveapc2_2@honda.th.com</a><a href="tel:0623366701" class="wh-tel">062-336-6701</a></li></ul></div></div></div></li>
   </ul>
-  <div class="pop-foot">
-    <a class="btn btn-primary" href="mailto:sopandou@honda.th.com?subject=%E0%B8%AA%E0%B8%AD%E0%B8%9A%E0%B8%96%E0%B8%B2%E0%B8%A1%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%83%E0%B8%8A%E0%B9%89%E0%B8%87%E0%B8%B2%E0%B8%99%20NAPS">ส่งอีเมลสอบถามการใช้งาน NAPS</a>
-  </div>
 </dialog>
 
 <script>
